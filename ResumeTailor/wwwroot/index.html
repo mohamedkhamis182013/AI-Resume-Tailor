@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Tailor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Resume Tailor</h1>
+    <p>Match your resume against a job description using AI</p>
+  </header>
+
+  <div class="card">
+    <form id="analyzeForm">
+      <div class="field">
+        <label>Resume (PDF)</label>
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="resumeFile" accept=".pdf,application/pdf" required />
+          <div class="drop-icon">📄</div>
+          <p>Drop your PDF here or <strong>click to browse</strong></p>
+          <div class="file-name" id="fileName"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Job Description</label>
+        <textarea id="jobDescription" placeholder="Paste the full job description here…" required></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn">Analyze Match</button>
+    </form>
+
+    <div class="spinner-wrap" id="spinner">
+      <div class="spinner"></div>
+      <span>Analyzing with AI — this may take 15–30 seconds…</span>
+    </div>
+
+    <div class="error-box" id="errorBox"></div>
+  </div>
+
+  <div id="results">
+    <div class="score-card">
+      <div class="score-label">Match Score</div>
+      <div class="score-number" id="scoreNumber"></div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" id="scoreBar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="section-card summary">
+      <h3>Summary</h3>
+      <p id="summaryText"></p>
+    </div>
+
+    <div class="section-card matching">
+      <h3>Matching Skills</h3>
+      <div class="tags" id="matchingTags"></div>
+    </div>
+
+    <div class="section-card missing">
+      <h3>Missing Skills</h3>
+      <div class="tags" id="missingTags"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
